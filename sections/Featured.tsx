@@ -21,6 +21,7 @@ const Featured = () => {
         title={leadProject.title}
         tag={leadProject.tag}
         video={leadProject.video}
+        poster={leadProject.poster}
         link={leadProject.link}
       />
       <div className="mt-24">

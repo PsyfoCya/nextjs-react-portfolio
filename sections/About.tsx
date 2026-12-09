@@ -110,7 +110,7 @@ const About = () => {
           </section>
         </Reveal>
 
-        <Reveal
+        {/* <Reveal
           index={5}
           className="h-full md:col-span-6 md:row-span-6 2xl:col-span-3"
         >
@@ -119,7 +119,7 @@ const About = () => {
               <Gallery />
             </Card>
           </section>
-        </Reveal>
+        </Reveal> */}
       </div>
     </Section>
   );
