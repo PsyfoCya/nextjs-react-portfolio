@@ -6,6 +6,7 @@ import { useInViewport } from "@/lib/useInViewport";
 
 interface VideoProps {
   video: string;
+  poster: string;
   active: boolean;
   title: string;
 }
@@ -18,7 +19,7 @@ interface VideoProps {
  * plain `src` the browser opened all five connections during page load — while
  * every one of them was below the fold.
  */
-const Video = ({ video, active, title }: VideoProps) => {
+const Video = ({ video, poster, active, title }: VideoProps) => {
   const {
     ref: videoRef,
     node: videoElement,
@@ -39,9 +40,10 @@ const Video = ({ video, active, title }: VideoProps) => {
   }, [active, nearViewport, videoElement]);
 
   return (
-    <div className="absolute top-0 left-0 right-0 bottom-0 rounded-3xl">
+    <div className="absolute inset-0 overflow-hidden rounded-3xl">
       <video
         src={nearViewport ? video : undefined}
+        poster={poster}
         ref={videoRef}
         loop={active}
         muted
@@ -49,7 +51,7 @@ const Video = ({ video, active, title }: VideoProps) => {
         preload="none"
         aria-label={`${title} preview`}
         className={cn(
-          "h-full w-full object-cover rounded-3xl",
+          "h-full w-full rounded-3xl object-cover",
           active ? "" : "grayscale"
         )}
       />

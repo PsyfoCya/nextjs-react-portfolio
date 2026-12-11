@@ -6,6 +6,7 @@ interface FeaturedCardProps {
   title: string;
   tag: string;
   video: string;
+  poster: string;
   active: boolean;
   /** Live site for the project. Falls back to a non-interactive card. */
   link?: string;
@@ -15,6 +16,7 @@ const FeaturedCard = ({
   title,
   tag,
   video,
+  poster,
   active,
   link,
 }: FeaturedCardProps) => {
@@ -24,9 +26,9 @@ const FeaturedCard = ({
       <Header title={title} tag={tag} />
 
       {/* Body */}
-      <div className="relative p-6 w-full items-center justify-center h-[340px] sm:h-[440px] lg:h-[550px] border border-border rounded-3xl">
+      <div className="relative h-[340px] w-full items-center justify-center rounded-3xl border border-border p-6 sm:h-[440px] lg:h-[550px]">
         {/* Video */}
-        <Video video={video} active={active} title={title} />
+        <Video video={video} poster={poster} active={active} title={title} />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import myImage from "@/public/assets/images/me/Psyfo.png";
+import myImage from "@/public/assets/images/me/Psyfo.webp";
 import { cn } from "@/lib/utils";
 
 const Profile = () => {

@@ -26,7 +26,7 @@ const ContactCard = ({
           <span className="bg-white w-8 h-8 rounded-lg grid place-items-center">
             {icon}
           </span>
-          <h1>{title}</h1>
+          <h2>{title}</h2>
         </div>
         <div>
           <h2 className="font-bold text-xl sm:text-2xl break-words">{text}</h2>

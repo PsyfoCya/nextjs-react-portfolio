@@ -14,17 +14,24 @@ const ExpandableFeatured = () => {
         <div
           key={featured.title}
           className={cn(
-            "relative h-[420px] sm:h-[520px] lg:h-[640px] lg:w-1/3 mb-8 lg:mb-16 transition-all origin-center duration-300 ease-in-out",
-            i === hoveredIndex ? "lg:w-[40%]" : "lg:w-[33%]"
+            "relative h-[420px] sm:h-[520px] lg:h-[640px]",
+            // Basis zero plus flex-grow keeps the four cards sharing the row
+            // exactly. The old 1/3 + 40% widths summed past 100% and leaned on
+            // flex-shrink to hide the overflow.
+            "lg:basis-0 lg:transition-[flex-grow] lg:duration-300 lg:ease-in-out",
+            i === hoveredIndex ? "lg:grow-[1.35]" : "lg:grow"
           )}
           onMouseEnter={() => setHoveredIndex(i)}
           onMouseLeave={() => setHoveredIndex(null)}
+          onFocus={() => setHoveredIndex(i)}
+          onBlur={() => setHoveredIndex(null)}
         >
           <FeaturedCard
             active={i === hoveredIndex}
             title={featured.title}
             tag={featured.tag}
             video={featured.video}
+            poster={featured.poster}
             link={featured.link}
           />
         </div>
